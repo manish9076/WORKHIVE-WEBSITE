@@ -1,0 +1,141 @@
+{
+  "info": {
+    "name": "Service Marketplace API",
+    "_postman_id": "d7a3a2e8-55bb-4b3c-b909-aa0af517c111",
+    "description": "Postman collection for your Node.js Service Marketplace backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Manish\",\n  \"email\": \"manish@example.com\",\n  \"password\": \"123456\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/auth/register", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "register"] }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"manish@example.com\",\n  \"password\": \"123456\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "login"] }
+      }
+    },
+    {
+      "name": "Auth - Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "http://localhost:5000/api/auth/logout", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "logout"] }
+      }
+    },
+    {
+      "name": "Service - Add Service",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"AC Repair\",\n  \"description\": \"Fix cooling issue\",\n  \"price\": 1500,\n  \"type\": \"repair\",\n  \"availablePerDay\": false\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/services", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "services"] }
+      }
+    },
+    {
+      "name": "Service - List Services",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5000/api/services", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "services"] }
+      }
+    },
+    {
+      "name": "Service - Get Service by ID",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5000/api/services/{{serviceId}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "services", "{{serviceId}}"] }
+      }
+    },
+    {
+      "name": "Service - Update Service",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 1800\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/services/{{serviceId}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "services", "{{serviceId}}"] }
+      }
+    },
+    {
+      "name": "Service - Delete Service",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "http://localhost:5000/api/services/{{serviceId}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "services", "{{serviceId}}"] }
+      }
+    },
+    {
+      "name": "Booking - Create Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"serviceId\": \"{{serviceId}}\",\n  \"date\": \"2025-01-10\",\n  \"days\": 2,\n  \"address\": \"Mumbai\",\n  \"notes\": \"Fix cooling quickly\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/bookings", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "bookings"] }
+      }
+    },
+    {
+      "name": "Booking - List User Bookings",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "http://localhost:5000/api/bookings", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "bookings"] }
+      }
+    },
+    {
+      "name": "Booking - Get Booking Detail",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "http://localhost:5000/api/bookings/{{bookingId}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "bookings", "{{bookingId}}"] }
+      }
+    },
+    {
+      "name": "Booking - Cancel Booking",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "http://localhost:5000/api/bookings/{{bookingId}}/cancel", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "bookings", "{{bookingId}}", "cancel"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "token", "value": "" },
+    { "key": "serviceId", "value": "" },
+    { "key": "bookingId", "value": "" }
+  ]
+}

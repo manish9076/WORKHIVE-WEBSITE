@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+@import "tailwindcss";
+
+* {
+    font-family: "Outfit", sans-serif;
+}
+
+/* Navbar height offset for fixed navbar */
+:root {
+    --navbar-height: 64px;
+}
+
+/* Utility class for pages to offset fixed navbar */
+.pt-navbar {
+    padding-top: var(--navbar-height);
+}
+
+.mt-navbar {
+    margin-top: var(--navbar-height);
+}
+
+/* Apply to main content area automatically */
+main,
+.page-content {
+    padding-top: var(--navbar-height);
+}
